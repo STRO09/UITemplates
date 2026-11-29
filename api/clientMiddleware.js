@@ -99,11 +99,11 @@ async function clientFetch(endpoint, options = {}) {
 
     const res = canRetry
       ? await withRetry(fetchOperation, {
-          retries,
-          retryDelay,
+        retries,
+        retryDelay,
 
-          shouldRetry: (response) => isRetryableStatus(response.status),
-        })
+        shouldRetry: (response) => isRetryableStatus(response.status),
+      })
       : await fetchOperation();
 
     /**
@@ -145,13 +145,14 @@ async function clientFetch(endpoint, options = {}) {
   } catch (err) {
     /**
      * Handle network-level failures.
+     * When the upstream server is unreachable we surface it as 503 Service Unavailable.
      */
     const message = err instanceof Error ? err.message : "Network error";
 
     return {
       data: null,
       error: message,
-      status: 0,
+      status: 503,
     };
   }
 }

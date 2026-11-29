@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import {
   Card,
   CardImage,
@@ -20,6 +21,7 @@ export default function ProductCards() {
   const [search, setSearch] = useState("");
 
   const debouncedSearch = useDebouncer(search, 300);
+  const router = useRouter();
 
   async function fetchProducts(page = 1) {
     const response = await productClientApi.getAllPaginated({
@@ -27,6 +29,17 @@ export default function ProductCards() {
       limit,
       search: debouncedSearch,
     });
+
+    if (response.status === 503) {
+      router.replace("/server-unavailable");
+      return;
+    }
+
+    if (response.error) {
+      console.error(response.error);
+      return;
+    }
+
     setProducts(response?.data);
   }
 

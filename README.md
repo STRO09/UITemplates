@@ -5,7 +5,7 @@
 ## Features
 
 - Next.js with the App Router (`app/`) and `page.js`-based routing
-- Clean JavaScript architecture without TypeScript overhead
+- Clean JavaScript architecture
 - Example API layer split into `client/` and `server/` helpers
 - Centralized endpoint management
 - Reusable layouts and UI components
@@ -58,6 +58,7 @@ The template includes a separated API structure for cleaner frontend architectur
 ### Client-side APIs
 
 Used for:
+
 - forms
 - button actions
 - browser interactions
@@ -73,6 +74,7 @@ userClientApi.create(payload);
 ### Server-side APIs
 
 Used for:
+
 - Server Components
 - SSR data fetching
 - protected layouts
@@ -87,10 +89,12 @@ await userServerApi.getAll();
 ### Middleware Layer
 
 Includes:
+
 - `clientMiddleware.js`
 - `serverMiddleware.js`
 
 Features:
+
 - centralized fetch handling
 - cookie forwarding
 - standardized error responses
@@ -118,6 +122,7 @@ The template also includes PostCSS configuration for Tailwind CSS or additional 
 ## Goals
 
 This template focuses on:
+
 - scalable frontend structure
 - reusable architecture patterns
 - clean separation of concerns
